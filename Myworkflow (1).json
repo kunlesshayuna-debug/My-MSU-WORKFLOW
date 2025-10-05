@@ -1,0 +1,209 @@
+{
+  "name": "Myworkflow.",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "6c4a6ee9-39ae-4aa5-9207-f799b2d87abc",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "Nvyxzcu7IUdE7UmD",
+          "mode": "list",
+          "cachedResultName": "RSSdatabase",
+          "cachedResultUrl": "/projects/BDi77lqqx9nZT6Y9/datatables/Nvyxzcu7IUdE7UmD"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $json.pubDate }}",
+            "News": "={{ $json['content:encodedSnippet'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "News",
+              "displayName": "News",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        768,
+        16
+      ],
+      "id": "d07c626f-457a-469a-b2ff-b20ec2ae5427",
+      "name": "Insert row"
+    },
+    {
+      "parameters": {
+        "url": "https://droidsans.com/feed/",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        352,
+        0
+      ],
+      "id": "b9770e33-d26a-4596-92ea-e5782b61ce82",
+      "name": "RSS Droidsans"
+    },
+    {
+      "parameters": {
+        "url": "https://www.techtalkthai.com/feed/",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        352,
+        -192
+      ],
+      "id": "13f3f3ac-dbc2-4546-9c5e-4af7a440010c",
+      "name": "RSS Techtalkthai"
+    },
+    {
+      "parameters": {
+        "url": "https://www.srtet.co.th/rss/news",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        352,
+        176
+      ],
+      "id": "c0678298-0c04-41aa-ae91-9b696e5c60f9",
+      "name": "RSS Srtet"
+    },
+    {
+      "parameters": {
+        "url": "https://www.nso.go.th/nsoweb/main/rssfeed/get_data/A",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        352,
+        368
+      ],
+      "id": "898d758e-e3e2-4469-91c0-e7d46f89a5e2",
+      "name": "RSS NSO"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "RSS Techtalkthai",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS Droidsans",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS Srtet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "RSS NSO",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Droidsans": {
+      "main": [
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Techtalkthai": {
+      "main": [
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Srtet": {
+      "main": [
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS NSO": {
+      "main": [
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "2a84f44b-dee5-4b41-9e6d-b1a6931f2657",
+  "meta": {
+    "templateId": "voice_assistant_agent_with_telegram",
+    "templateCredsSetupCompleted": true,
+    "instanceId": "169c0795add1d37ccf7022b41fe73a2d9ee3356c4cb4428145455f631fe2c9ab"
+  },
+  "id": "Y0lgz4nswGDzMVMH",
+  "tags": []
+}
